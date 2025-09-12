@@ -1,5 +1,6 @@
 package com.jackdaw.librarymgmt.entities;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.Data;
@@ -23,6 +24,7 @@ public class Book {
     private int publishedYear;
 
     @ManyToOne @JoinColumn(name="author_id")
+    @JsonBackReference
     private Author author;
 
     private LocalDateTime createdAt = LocalDateTime.now();

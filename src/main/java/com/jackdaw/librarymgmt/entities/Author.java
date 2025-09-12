@@ -1,5 +1,6 @@
 package com.jackdaw.librarymgmt.entities;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -23,6 +24,7 @@ public class Author {
     private String email;
 
     @OneToMany(mappedBy="author", cascade=CascadeType.ALL, fetch=FetchType.LAZY)
+    @JsonManagedReference
     private List<Book> books;
 
     private LocalDateTime createdAt = LocalDateTime.now();

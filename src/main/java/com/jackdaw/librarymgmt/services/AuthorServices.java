@@ -17,7 +17,7 @@ public class AuthorServices {
 
     public List<Author> getAllAuthors(String name) {
         if (name != null && !name.isBlank()) {
-            return authorRepository.findByNameContainingIgnoreCase((name));
+            return authorRepository.findByNameContainingIgnoreCase(name);
         }
         return authorRepository.findAll();
     }
